@@ -113,7 +113,7 @@
         viu # A command-line application to view images from the terminal written in Rust
         # watchman # A file watching service
         witr # Why is this running
-        yq
+        yq-go
 
         ### Development
         # asdf-vm # Extendable version manager with support for Ruby, Node.js, Elixir, Erlang & more
