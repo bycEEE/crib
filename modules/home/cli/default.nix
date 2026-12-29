@@ -155,10 +155,10 @@
         # aspellDicts.en # English dictionary for aspell
         clipboard-jh # Cut, copy, and paste anything, anywhere, all from the terminal
         croc # Easily and securely send things from one computer to another
-        eget # Easily install prebuilt binaries from GitHub
         fastfetch # A fast, highly customizable system info script
         # gdu # Disk usage analyzer with console interface written in Go (clashes with git alias)
         # gitui # Blazing fast terminal-ui for git written in rust
+        ghgrab # Search and download files from GitHub without leaving the CLI
         glow # Render markdown on the CLI, with pizzazz!
         graphviz # Graph Visualization Software
         # lazygit # Simple terminal UI for git commands
