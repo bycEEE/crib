@@ -33,6 +33,7 @@
     ./mise.nix
     ./navi.nix
     ./neovim.nix
+    # ./rex.nix
     ./ssh.nix
     ./shell.nix
     ./starship.nix
