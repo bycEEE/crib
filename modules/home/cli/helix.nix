@@ -6,18 +6,22 @@
 {
   # https://github.com/fufexan/dotfiles
   # https://github.com/SoraTenshi/nixos-config
-  imports = [ ./lsp.nix ];
-
+  # Language servers and formatters are installed by ./lsp.nix
   programs.helix = {
     enable = true;
     languages = {
-      # Formatters run on `:format` only (auto-format = false: no format-on-save).
+      # Terraform linting, alongside terraform-ls
+      language-server.tflint = {
+        command = "tflint";
+        args = [ "--langserver" ];
+      };
+
+      # Formatters run on `:format` only (editor.auto-format = false: no format-on-save).
       # Languages not listed here format through their language server
       # (gopls, yaml-language-server, vscode-json-language-server, ...).
       language = [
         {
           name = "bash";
-          auto-format = false;
           formatter = {
             command = lib.getExe pkgs.shfmt;
             args = [
@@ -28,7 +32,6 @@
         }
         {
           name = "nix";
-          auto-format = false;
           formatter = {
             command = lib.getExe pkgs.nixfmt;
             args = [ "-" ];
@@ -36,7 +39,10 @@
         }
         {
           name = "python";
-          auto-format = false;
+          language-servers = [
+            "ty"
+            "ruff"
+          ];
           formatter = {
             command = lib.getExe pkgs.ruff;
             # --stdin-filename lets ruff find the project's pyproject.toml / ruff.toml
@@ -50,34 +56,34 @@
         }
         {
           name = "jsonnet";
-          auto-format = false;
           formatter = {
             command = lib.getExe' pkgs.jsonnet "jsonnetfmt";
             args = [ "-" ];
           };
         }
-      ]
-      # Helix formats these on save by default; turn that off too.
-      ++ map (name: {
-        inherit name;
-        auto-format = false;
-      }) [
-        "json"
-        "jsonc"
-        "go"
-        "gomod"
-        "gowork"
-        "hcl"
-        "tfvars"
-        "html"
-        "css"
-        "scss"
-        "rust"
+        {
+          name = "hcl"; # Includes .tf files
+          language-servers = [
+            "terraform-ls"
+            "tflint"
+          ];
+        }
+        {
+          name = "markdown";
+          formatter = {
+            command = lib.getExe pkgs.prettier;
+            args = [
+              "--parser"
+              "markdown"
+            ];
+          };
+        }
       ];
     };
     settings = {
       theme = "catppuccin_macchiato";
       editor = {
+        auto-format = false;
         color-modes = true;
         cursorline = true;
         cursor-shape = {
@@ -87,7 +93,6 @@
         };
         indent-guides = {
           render = true;
-          rainbow-option = "normal";
         };
         lsp = {
           display-messages = true;
@@ -95,19 +100,11 @@
         };
         true-color = true;
         bufferline = "always";
-        # whitespace.render = "all";
-        whitespace.characters = {
-          space = "·";
-          nbsp = "⍽";
-          tab = "→";
-          newline = "⤶";
-        };
         completion-replace = true;
 
         soft-wrap.enable = true;
 
         statusline = {
-          separator = "of";
           left = [
             "mode"
             "selections"
@@ -116,14 +113,16 @@
             "spinner"
             "diagnostics"
           ];
-          center = [ "file-name" ];
+          center = [
+            "file-name"
+            "read-only-indicator"
+            "file-modification-indicator"
+          ];
           right = [
             "file-encoding"
             "file-line-ending"
+            "position"
             "position-percentage"
-            "spacer"
-            "separator"
-            "total-line-numbers"
           ];
           mode = {
             normal = "NORMAL";
