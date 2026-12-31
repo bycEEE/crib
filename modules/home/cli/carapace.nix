@@ -1,6 +1,6 @@
 { ... }: {
   programs.carapace = {
-    enable = false;
+    enable = true;
     enableZshIntegration = true;
   };
 }
